@@ -134,17 +134,17 @@ export const services = [
 export const experiences = [
   {
     id: 1,
-    company: "Governor Sindh Initiative (GIAIC)",
-    role: "Full-Stack Developer",
+    company: "Saylani – Naya Nazimabad IT Park",
+    role: "Agentic AI Engineer Intern",
     description:
-      "Building AI-powered web applications with advanced prompt engineering and LLM integration, engineering full-stack interfaces in Next.js, React, TypeScript, and Tailwind CSS, and developing RESTful APIs with FastAPI and Node.js.",
-    period: "Feb 2024 - Present",
+      "Interning at Saylani's Naya Nazimabad IT Park, where I am building agentic AI systems and LLM-powered applications, integrating external tools and APIs, and developing reliable multi-step AI workflows.",
+    period: "Present",
     featured: true,
     highlights: [
-      "AI apps with prompt engineering & LLM integration",
-      "Full-stack UIs in Next.js, React & TypeScript",
-      "REST APIs with FastAPI & Node.js",
-      "Web3 / decentralised app prototypes",
+      "Agentic AI systems and multi-step AI workflows",
+      "LLM-powered application development",
+      "External tool and API integrations",
+      "Python, OpenAI Agents SDK, and workflow automation",
     ],
   },
   {
