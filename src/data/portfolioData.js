@@ -6,7 +6,7 @@
 
 export const personalInfo = {
   name: "Muhammad Umer Akmal",
-  title: "Full-Stack Developer & AI Engineer",
+  title: "Agentic AI Engineer & Full-Stack Developer",
   location: "Karachi, Sindh, Pakistan",
   email: "umeraura99@gmail.com",
   linkedin: "www.linkedin.com/in/umar-backend-engineer",

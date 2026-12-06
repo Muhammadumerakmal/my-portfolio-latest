@@ -1,6 +1,6 @@
 # 👋 Hi, I'm Muhammad Umer Akmal
 
-### Agentic AI Engineer & Full Stack Developer
+### Agentic AI Engineer & Full-Stack Developer
 
 I help startups and businesses build scalable backend systems, AI-powered applications, and production-ready web solutions.
 
@@ -59,6 +59,7 @@ My goal is to help founders and startups build secure, scalable, and maintainabl
 
 ## 🌍 Currently
 
+* Interning as an Agentic AI Engineer at Saylani's Naya Nazimabad IT Park
 * Building AI-powered applications
 * Developing scalable backend systems
 * Working on SaaS products and automation workflows
