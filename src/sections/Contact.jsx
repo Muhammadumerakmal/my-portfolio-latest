@@ -242,9 +242,11 @@ const Contact = () => {
                     type="text"
                     id="name"
                     name="name"
+                    autoComplete="name"
                     value={formData.name}
                     onChange={handleChange}
                     required
+                    maxLength={100}
                     className="w-full px-4 py-3 rounded-xl bg-surface border border-foreground/10 focus:border-primary/50 focus:outline-none transition-colors"
                     placeholder="Your name"
                   />
@@ -258,9 +260,11 @@ const Contact = () => {
                     type="email"
                     id="email"
                     name="email"
+                    autoComplete="email"
                     value={formData.email}
                     onChange={handleChange}
                     required
+                    maxLength={254}
                     className="w-full px-4 py-3 rounded-xl bg-surface border border-foreground/10 focus:border-primary/50 focus:outline-none transition-colors"
                     placeholder="your@email.com"
                   />
@@ -277,6 +281,7 @@ const Contact = () => {
                     onChange={handleChange}
                     required
                     minLength={10}
+                    maxLength={5000}
                     rows="6"
                     className="w-full px-4 py-3 rounded-xl bg-surface border border-foreground/10 focus:border-primary/50 focus:outline-none transition-colors resize-none"
                     placeholder="Tell me about your project..."
@@ -285,6 +290,8 @@ const Contact = () => {
 
                 {formStatus.message && (
                   <motion.div
+                    role={formStatus.type === 'error' ? 'alert' : 'status'}
+                    aria-live={formStatus.type === 'error' ? 'assertive' : 'polite'}
                     initial={{ opacity: 0, y: -10 }}
                     animate={{ opacity: 1, y: 0 }}
                     className={`flex items-center gap-2 p-4 rounded-xl ${
