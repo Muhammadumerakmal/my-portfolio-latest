@@ -67,7 +67,7 @@ export const aboutContent = {
     { number: "2", label: "Roles" },
     { number: "2+", label: "Years Experience" },
     { number: "13+", label: "Projects Showcased" },
-    { number: "4+", label: "Certifications" },
+    { number: "7", label: "Credentials" },
   ],
   features: [
     {
@@ -192,6 +192,36 @@ export const certifications = [
   { name: "Modern Web & App Development with AI", issuer: "GIAIC" },
   { name: "AI Education Program", issuer: "Anthropic" },
   { name: "Coding Night Hackathon", issuer: "GIAIC" },
+  {
+    name: "AI capabilities and limitations",
+    issuer: "Claude Academy",
+    description: "Builds a practical mental model of language model behavior, including prediction, knowledge, working memory, steerability, and context limits.",
+    detail: "13 lessons · 3.5 hours",
+    issued: "December 7, 2026",
+    courseUrl: "https://academy.claude.com/courses/ai-capabilities-and-limitations",
+    image: "/certificates/claude-ai-capabilities.png",
+    credentialUrl: "https://academy.claude.com/verify/9309f8fc77a91ed517e318a8bca048be",
+  },
+  {
+    name: "AI Fluency: Framework and foundations",
+    issuer: "Claude Academy",
+    description: "Introduces the 4D framework for effective, efficient, ethical, and safe collaboration with AI: Delegation, Description, Discernment, and Diligence.",
+    detail: "14 lessons · 4 hours",
+    issued: "December 7, 2026",
+    courseUrl: "https://academy.claude.com/courses/ai-fluency-framework-foundations",
+    image: "/certificates/claude-ai-fluency.png",
+    credentialUrl: "https://academy.claude.com/verify/28d2736571fe821cbb8c5ffa0df7f1",
+  },
+  {
+    name: "SuperComp 2026 — Agentic AI",
+    issuer: "Bahria University Computing & Innovative Society",
+    description: "Participated in an Agentic AI track focused on building a tool-using support agent for a simulated online store.",
+    issued: "December 4, 2026",
+    detail: "Participation certificate · Karachi · November 30, 2026",
+    courseUrl: "https://supercomp.bucis.org/tracks/agentic-ai",
+    image: "/certificates/supercomp-agentic-ai-2026.png",
+    credentialUrl: "https://participant-supercomp.bucis.org/verify/SC26-ZVTS-8TCS",
+  },
 ];
 
 export const languages = [
