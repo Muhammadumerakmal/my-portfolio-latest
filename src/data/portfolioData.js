@@ -319,7 +319,7 @@ export const projects = [
     demo: "https://resturant-frontend-alpha.vercel.app/",
     image: "/projects/restaurant.png",
     category: "AI",
-    featured: true,
+    featured: false,
     // ---- CASE STUDY (optional) ----------------------------------------
     // Adding a `caseStudy` object makes a "Read case study" button appear on
     // the card, opening a modal. Edit the copy below with your real story.
@@ -352,7 +352,7 @@ export const projects = [
     demo: "https://physical-ai-humanoid-robotics-five-iota.vercel.app/",
     image: "/projects/physical-ai-robotics.jpg",
     category: "AI",
-    featured: false,
+    featured: true,
     caseStudy: {
       role: "Solo build — content, platform, and AI integration",
       timeline: "2026",
@@ -528,7 +528,11 @@ export const projects = [
     category: "Backend",
     featured: false,
   },
-];
+].sort((a, b) => {
+  // Lead with the most complete, distinctive work in the project grid.
+  const order = [7, 2, 1, 5, 9, 14, 8, 10, 11, 3, 13, 12, 4, 6];
+  return order.indexOf(a.id) - order.indexOf(b.id);
+});
 
 // ---- Contact section -----------------------------------------------------
 export const contactMeta = {
