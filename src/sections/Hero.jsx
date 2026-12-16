@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { motion, useMotionValue, useMotionTemplate } from 'framer-motion';
+import { motion, useMotionValue, useMotionTemplate, useReducedMotion } from 'framer-motion';
 import { ArrowRight, ChevronDown, Sparkles, FileText } from 'lucide-react';
 import { track } from '@vercel/analytics';
 import Button from '../components/Button';
@@ -8,12 +8,13 @@ import { personalInfo, hero } from '../data/portfolioData';
 
 // Types out and deletes each role in a loop.
 const TypewriterRoles = ({ roles }) => {
+  const reduceMotion = useReducedMotion();
   const [index, setIndex] = useState(0);
   const [subIndex, setSubIndex] = useState(0);
   const [deleting, setDeleting] = useState(false);
 
   useEffect(() => {
-    if (!roles.length) return;
+    if (!roles.length || reduceMotion) return;
     const current = roles[index];
     const atEnd = !deleting && subIndex === current.length;
     const atStart = deleting && subIndex === 0;
@@ -30,12 +31,14 @@ const TypewriterRoles = ({ roles }) => {
       }
     }, delay);
     return () => clearTimeout(timeout);
-  }, [subIndex, deleting, index, roles]);
+  }, [subIndex, deleting, index, roles, reduceMotion]);
+
+  if (reduceMotion) return <span className="text-primary">{roles[0]}</span>;
 
   return (
-    <span className="text-primary">
+    <span className="text-primary" aria-live="off" aria-label={roles[index]}>
       {roles[index].substring(0, subIndex)}
-      <span className="animate-pulse">|</span>
+      <span className="animate-pulse" aria-hidden="true">|</span>
     </span>
   );
 };
@@ -55,7 +58,7 @@ const Hero = () => {
     <section
       id="home"
       onMouseMove={handleMouseMove}
-      className="min-h-screen flex items-center justify-center relative overflow-hidden px-6 md:px-12 pt-28 pb-20 lg:pt-32"
+      className="min-h-[min(900px,100svh)] flex items-center justify-center relative overflow-hidden px-5 sm:px-6 md:px-12 pt-28 pb-24 lg:pt-32"
     >
       {/* Cursor-reactive spotlight */}
       <motion.div
@@ -67,6 +70,7 @@ const Hero = () => {
       {/* Animated Background Elements */}
       <div className="absolute inset-0 overflow-hidden">
         <motion.div
+          aria-hidden="true"
           className="absolute top-20 left-10 w-72 h-72 bg-primary/5 rounded-full blur-3xl"
           animate={{
             scale: [1, 1.2, 1],
@@ -79,6 +83,7 @@ const Hero = () => {
           }}
         />
         <motion.div
+          aria-hidden="true"
           className="absolute bottom-20 right-10 w-96 h-96 bg-primary/5 rounded-full blur-3xl"
           animate={{
             scale: [1.2, 1, 1.2],
@@ -109,7 +114,7 @@ const Hero = () => {
                 <span className="text-sm font-medium text-primary">{hero.badge}</span>
               </motion.div>
 
-              <h1 className="text-4xl sm:text-5xl md:text-7xl font-bold mb-4 leading-tight">
+              <h1 className="text-4xl sm:text-5xl md:text-7xl font-bold mb-4 leading-tight tracking-tight">
                 <motion.span
                   initial={{ opacity: 0, x: -20 }}
                   animate={{ opacity: 1, x: 0 }}
@@ -165,14 +170,14 @@ const Hero = () => {
           </div>
 
           {/* Right Side - Large Typography */}
-          <div className="relative">
+          <div className="relative min-w-0">
             <motion.div
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ delay: 0.3, duration: 0.7 }}
               className="space-y-6"
             >
-              <h2 className="text-2xl sm:text-4xl md:text-5xl font-bold leading-tight text-foreground/90">
+              <h2 className="text-2xl sm:text-4xl md:text-5xl font-bold leading-tight tracking-tight text-foreground/90">
                 {hero.headlineLines.map((line, i) => (
                   <motion.span
                     key={i}
@@ -200,6 +205,7 @@ const Hero = () => {
 
             {/* Floating Elements */}
             <motion.div
+              aria-hidden="true"
               className="absolute -top-10 -right-10 w-20 h-20 border border-primary/20 rounded-2xl"
               animate={{
                 y: [0, -20, 0],
@@ -212,6 +218,7 @@ const Hero = () => {
               }}
             />
             <motion.div
+              aria-hidden="true"
               className="absolute -bottom-10 -left-10 w-32 h-32 border border-primary/10 rounded-full"
               animate={{
                 y: [0, 20, 0],
