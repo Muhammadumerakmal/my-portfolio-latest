@@ -495,6 +495,18 @@ export const projects = [
     featured: false,
   },
   {
+    id: 14,
+    title: "Student Mentor AI Agent",
+    description:
+      "An AI mentor agent designed to support students with learning guidance and study questions.",
+    tech: ["Python", "AI Agent", "Education"],
+    github: "https://github.com/Muhammadumerakmal/student-mentor-ai-agent",
+    demo: "",
+    image: "",
+    category: "AI",
+    featured: false,
+  },
+  {
     id: 4,
     title: "OpenAI Agents SDK Suite",
     description:
