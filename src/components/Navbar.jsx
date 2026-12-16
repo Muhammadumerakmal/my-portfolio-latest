@@ -54,7 +54,12 @@ const Navbar = () => {
     if (!isMobileMenuOpen) return;
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') setIsMobileMenuOpen(false);
+    };
+    document.addEventListener('keydown', handleKeyDown);
     return () => {
+      document.removeEventListener('keydown', handleKeyDown);
       document.body.style.overflow = prevOverflow;
     };
   }, [isMobileMenuOpen]);
@@ -91,6 +96,7 @@ const Navbar = () => {
               >
                 <a
                   href={item.href}
+                  aria-current={activeSection === item.href.replace('#', '') ? 'location' : undefined}
                   onClick={(e) => {
                     e.preventDefault();
                     handleNavClick(item.href);
@@ -139,6 +145,7 @@ const Navbar = () => {
         <AccentPicker className="glass w-12 h-12 rounded-full border border-foreground/10 glow-border" />
         <ThemeToggle className="glass w-12 h-12 rounded-full border border-foreground/10 glow-border" />
         <button
+          type="button"
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
           aria-label={isMobileMenuOpen ? 'Close menu' : 'Open menu'}
           aria-expanded={isMobileMenuOpen}
@@ -159,6 +166,8 @@ const Navbar = () => {
           >
             <div className="absolute inset-0 bg-black/80 backdrop-blur-xl" onClick={() => setIsMobileMenuOpen(false)} />
             <motion.div
+              role="navigation"
+              aria-label="Mobile navigation"
               className="absolute top-20 right-4 glass rounded-2xl border border-foreground/10 p-4 min-w-[200px]"
               initial={{ opacity: 0, scale: 0.8, y: -20 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -169,6 +178,7 @@ const Navbar = () => {
                   <li key={item.name}>
                     <a
                       href={item.href}
+                      aria-current={activeSection === item.href.replace('#', '') ? 'location' : undefined}
                       onClick={(e) => {
                         e.preventDefault();
                         handleNavClick(item.href);

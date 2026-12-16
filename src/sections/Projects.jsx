@@ -59,7 +59,7 @@ const Projects = () => {
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
           className="flex flex-wrap justify-center gap-3 mb-12"
-          role="tablist"
+          role="group"
           aria-label="Filter projects by category"
         >
           {categories.map((category) => {
@@ -68,8 +68,8 @@ const Projects = () => {
               <motion.button
                 key={category}
                 type="button"
-                role="tab"
-                aria-selected={isActive}
+                aria-pressed={isActive}
+                aria-label={`${category} projects, ${category === 'All' ? projects.length : projects.filter((p) => p.category === category).length}`}
                 onClick={() => {
                   setActiveCategory(category);
                   setShowAll(false);
@@ -273,6 +273,7 @@ const Projects = () => {
         {lightbox && (
           <motion.div
             role="dialog"
+            aria-modal="true"
             aria-label={`${lightbox.title} screenshot`}
             className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-8"
             initial={{ opacity: 0 }}
