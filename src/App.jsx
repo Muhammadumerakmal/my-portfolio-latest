@@ -1,4 +1,5 @@
 import { lazy, Suspense } from 'react';
+import { MotionConfig } from 'framer-motion';
 import { Analytics } from '@vercel/analytics/react';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
@@ -24,38 +25,40 @@ const Contact = lazy(() => import('./sections/Contact'));
 
 function App() {
   return (
-    <div className="relative overflow-hidden">
-      <a
-        href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[200] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-primary focus:text-black focus:font-semibold focus:shadow-lg"
-      >
-        Skip to content
-      </a>
-      <ScrollProgress />
-      <CursorGlow />
-      <Navbar />
-      <main id="main-content">
-        <Hero />
-        <Suspense fallback={null}>
-          <About />
-          <Services />
-          <Experience />
-          <Education />
-          <Projects />
-          <Skills />
-          <GitHubActivity />
-          <Testimonials />
-          <FAQ />
-          <Contact />
-        </Suspense>
-      </main>
-      <Footer />
-      <Terminal />
-      <CommandPalette />
-      <BackToTop />
-      <TabTitleGreeting />
-      <Analytics />
-    </div>
+    <MotionConfig reducedMotion="user">
+      <div className="relative overflow-hidden">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[200] focus:px-4 focus:py-2 focus:rounded-full focus:bg-primary focus:text-primary-fg focus:font-semibold focus:shadow-lg"
+        >
+          Skip to content
+        </a>
+        <ScrollProgress />
+        <CursorGlow />
+        <Navbar />
+        <main id="main-content" tabIndex={-1} className="outline-none">
+          <Hero />
+          <Suspense fallback={null}>
+            <About />
+            <Services />
+            <Experience />
+            <Education />
+            <Projects />
+            <Skills />
+            <GitHubActivity />
+            <Testimonials />
+            <FAQ />
+            <Contact />
+          </Suspense>
+        </main>
+        <Footer />
+        <Terminal />
+        <CommandPalette />
+        <BackToTop />
+        <TabTitleGreeting />
+        <Analytics />
+      </div>
+    </MotionConfig>
   );
 }
 

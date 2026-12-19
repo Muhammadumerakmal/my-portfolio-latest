@@ -41,6 +41,38 @@ export const hero = {
     { label: "View Projects", href: "#projects", variant: "primary" },
     { label: "Contact Me", href: "#contact", variant: "secondary" },
   ],
+  // Hero carousel slides (reference-style product hero). Each slide swaps the
+  // display headline, subline, oversized background word, and corner tags.
+  slides: [
+    {
+      lines: ["Beyond", "the demo"],
+      sub: "Production-grade AI & backend systems",
+      word: "Engineer",
+      tagLeft: "Agentic AI",
+      tagRight: "Full-Stack",
+    },
+    {
+      lines: ["Built to", "scale"],
+      sub: "APIs that stay fast under real traffic",
+      word: "Architect",
+      tagLeft: "Node & FastAPI",
+      tagRight: "Cloud",
+    },
+    {
+      lines: ["AI that", "ships"],
+      sub: "LLM agents wired into real workflows",
+      word: "Builder",
+      tagLeft: "LLM Agents",
+      tagRight: "Production",
+    },
+  ],
+  // Segmented capability bar across the bottom of the hero.
+  capabilities: [
+    { icon: "Server", title: "Backend Systems", detail: "Node & FastAPI" },
+    { icon: "Bot", title: "Agentic AI", detail: "LLM workflows" },
+    { icon: "Layers", title: "Full-Stack", detail: "React & Next.js" },
+    { icon: "Workflow", title: "DevOps", detail: "Docker & CI/CD" },
+  ],
 };
 
 // ---- About section -------------------------------------------------------
@@ -75,7 +107,7 @@ export const aboutContent = {
       description:
         "Scalable systems with Node.js, FastAPI, and microservices patterns.",
       icon: "Zap",
-      color: "text-yellow-400",
+      color: "text-yellow-600 dark:text-yellow-400",
     },
     {
       title: "AI Integration",
@@ -89,7 +121,7 @@ export const aboutContent = {
       description:
         "End-to-end solutions with MERN stack, modern UI, and production deployment.",
       icon: "Rocket",
-      color: "text-blue-400",
+      color: "text-blue-600 dark:text-blue-400",
     },
   ],
 };

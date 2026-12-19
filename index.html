@@ -7,7 +7,7 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#000000" />
+    <meta name="theme-color" content="#050505" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="Umer Akmal" />
@@ -21,8 +21,14 @@
           document.documentElement.classList.add(t);
           var m = document.querySelector('meta[name="theme-color"]');
           if (m) m.setAttribute('content', t === 'light' ? '#ffffff' : '#000000');
+          // Accent names map to theme-tuned RGB channels (mono is the CSS default).
+          var accentDark = { lime: '163 255 18', cyan: '34 211 238', violet: '167 139 250', amber: '251 191 36', rose: '251 113 133', sky: '56 189 248' };
+          var accentLight = { lime: '77 124 15', cyan: '14 116 144', violet: '109 40 217', amber: '180 83 9', rose: '190 18 60', sky: '3 105 161' };
           var a = localStorage.getItem('accent');
-          if (a && a !== '163 255 18') document.documentElement.style.setProperty('--color-primary', a);
+          if (a) {
+            var table = t === 'light' ? accentLight : accentDark;
+            if (table[a]) document.documentElement.style.setProperty('--color-primary', table[a]);
+          }
         } catch (e) {
           document.documentElement.classList.add('dark');
         }
@@ -34,14 +40,14 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Bebas+Neue&family=Sora:wght@300;400;500;600;700;800&display=swap"
       media="print"
       onload="this.media='all'"
     />
     <noscript>
       <link
         rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Bebas+Neue&family=Sora:wght@300;400;500;600;700;800&display=swap"
       />
     </noscript>
 

@@ -2,6 +2,7 @@
 import { Code2, Palette, Brain, Database, Server } from 'lucide-react';
 import { skills, projects } from '../data/portfolioData';
 import Card from '../components/Card';
+import CountUp from '../components/CountUp';
 import SectionHeading from '../components/SectionHeading';
 
 // Derived from real portfolio data so these figures always stay honest and
@@ -14,11 +15,11 @@ const overviewStats = [
 ];
 
 const skillCategories = [
-  { key: 'backend', title: 'Backend', icon: Server, color: 'text-blue-400' },
-  { key: 'frontend', title: 'Frontend', icon: Palette, color: 'text-purple-400' },
+  { key: 'backend', title: 'Backend', icon: Server, color: 'text-blue-600 dark:text-blue-400' },
+  { key: 'frontend', title: 'Frontend', icon: Palette, color: 'text-purple-600 dark:text-purple-400' },
   { key: 'ai', title: 'AI & ML', icon: Brain, color: 'text-primary' },
-  { key: 'database', title: 'Database', icon: Database, color: 'text-green-400' },
-  { key: 'devops', title: 'DevOps', icon: Code2, color: 'text-orange-400' },
+  { key: 'database', title: 'Database', icon: Database, color: 'text-green-600 dark:text-green-400' },
+  { key: 'devops', title: 'DevOps', icon: Code2, color: 'text-orange-600 dark:text-orange-400' },
 ];
 
 // Flat list of every technology, de-duplicated, for the marquee strip.
@@ -95,16 +96,9 @@ const Skills = () => {
                         className="flex items-center gap-3 p-3 rounded-xl bg-surface/50 border border-foreground/5 hover:border-primary/20 transition-all cursor-default"
                       >
                         <motion.div
-                          className="w-2 h-2 rounded-full bg-primary"
-                          animate={{
-                            scale: [1, 1.3, 1],
-                            opacity: [0.5, 1, 0.5],
-                          }}
-                          transition={{
-                            duration: 2,
-                            repeat: Infinity,
-                            delay: i * 0.2,
-                          }}
+                          className="w-2 h-2 rounded-full bg-primary motion-safe:animate-pulse"
+                          style={{ animationDelay: `${(i % 6) * 0.25}s` }}
+                          aria-hidden="true"
                         />
                         <span className="font-medium">{skill}</span>
                       </motion.div>
@@ -142,7 +136,9 @@ const Skills = () => {
                   whileHover={{ scale: 1.05 }}
                   className="text-center p-4 rounded-xl bg-surface/50 border border-foreground/5"
                 >
-                  <div className="text-3xl font-bold text-primary mb-1">{stat.count}</div>
+                  <div className="text-3xl font-bold text-primary mb-1">
+                    <CountUp value={stat.count} />
+                  </div>
                   <div className="text-sm text-muted">{stat.label}</div>
                 </motion.div>
               ))}

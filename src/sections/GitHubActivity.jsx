@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { Users, UserPlus, GitBranch, Code2, ExternalLink, FolderGit2 } from 'lucide-react';
 import { personalInfo, skills } from '../data/portfolioData';
 import Card from '../components/Card';
+import CountUp from '../components/CountUp';
 
 // Username derived from the profile URL in one place.
 const USERNAME = personalInfo.github.replace(/\/+$/, '').split('/').pop();
@@ -122,26 +123,32 @@ const GitHubActivity = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="text-center mb-16"
+          className="relative text-center mb-16"
         >
+          <span
+            aria-hidden="true"
+            className="pointer-events-none select-none absolute -top-10 sm:-top-16 left-1/2 -translate-x-1/2 giant-word leading-none text-primary/[0.07] text-[6rem] sm:text-[10rem]"
+          >
+            07
+          </span>
           <motion.div
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20 mb-6"
-            whileHover={{ scale: 1.05 }}
+            className="relative inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/[0.06] border border-primary/20 mb-6"
+            whileHover={{ scale: 1.04 }}
           >
             <span className="relative flex h-2 w-2" aria-hidden="true">
               {data.live && (
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75" />
+                <span className="motion-safe:animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75" />
               )}
               <span className="relative inline-flex rounded-full h-2 w-2 bg-primary" />
             </span>
-            <span className="text-sm font-medium text-primary">
+            <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-primary">
               {loading ? 'Fetching live data…' : data.live ? 'Live from GitHub' : 'Building in public'}
             </span>
           </motion.div>
-          <h2 className="text-3xl sm:text-4xl md:text-6xl font-bold mb-4">
+          <h2 className="relative headline-display text-3xl sm:text-5xl md:text-6xl mb-4">
             GitHub <span className="text-primary">Activity</span>
           </h2>
-          <p className="text-lg text-muted max-w-2xl mx-auto">
+          <p className="text-base sm:text-lg text-muted max-w-2xl mx-auto">
             I ship constantly — here&apos;s a live snapshot of what I&apos;ve been building.
           </p>
         </motion.div>
@@ -165,7 +172,7 @@ const GitHubActivity = () => {
                       loading ? 'animate-pulse opacity-60' : ''
                     }`}
                   >
-                    {stat.value}
+                    {loading ? stat.value : <CountUp value={stat.value} />}
                   </div>
                   <div className="text-xs sm:text-sm text-muted">{stat.label}</div>
                 </Card>

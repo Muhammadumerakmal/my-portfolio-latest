@@ -14,7 +14,7 @@ import {
 } from 'lucide-react';
 import { track } from '@vercel/analytics';
 import { navigation, personalInfo } from '../data/portfolioData';
-import { ACCENTS, applyAccent } from '../data/accents';
+import { ACCENTS, applyAccent, resolveAccent } from '../data/accents';
 import { toggleTheme } from '../lib/theme';
 
 // A discoverable, keyboard-first navigator (⌘K / Ctrl+K). Complements the
@@ -26,6 +26,7 @@ const CommandPalette = () => {
   const [active, setActive] = useState(0);
   const inputRef = useRef(null);
   const listRef = useRef(null);
+  const prevFocusRef = useRef(null);
   const openRef = useRef(false); // mirrors `open` for stable event handlers
 
   // Open/close go through helpers so state (and the ref) reset together in
@@ -93,8 +94,8 @@ const CommandPalette = () => {
       label: `Accent: ${a.name}`,
       keywords: `accent color theme ${a.name}`,
       icon: Palette,
-      swatch: a.value,
-      onSelect: () => applyAccent(a.value),
+      swatch: resolveAccent(a),
+      onSelect: () => applyAccent(a.key),
     }));
 
     const links = [
@@ -159,11 +160,13 @@ const CommandPalette = () => {
   // (DOM side effects only — no setState here).
   useEffect(() => {
     if (!open) return;
+    prevFocusRef.current = document.activeElement;
     requestAnimationFrame(() => inputRef.current?.focus());
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     return () => {
       document.body.style.overflow = prevOverflow;
+      prevFocusRef.current?.focus?.();
     };
   }, [open]);
 

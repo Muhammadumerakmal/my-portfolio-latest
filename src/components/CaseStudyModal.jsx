@@ -7,9 +7,11 @@ import { X, ExternalLink, Code2, Target, Wrench, TrendingUp } from 'lucide-react
 // (which must have a `caseStudy`) and an `onClose` handler.
 const CaseStudyModal = ({ project, onClose }) => {
   const panelRef = useRef(null);
+  const prevFocusRef = useRef(null);
   const cs = project.caseStudy;
 
-  // Close on Escape and lock body scroll while the modal is open.
+  // Close on Escape, lock body scroll, and move/restore focus for
+  // keyboard and screen-reader users.
   useEffect(() => {
     const onKeyDown = (e) => {
       if (e.key === 'Escape') onClose();
@@ -17,11 +19,12 @@ const CaseStudyModal = ({ project, onClose }) => {
     document.addEventListener('keydown', onKeyDown);
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
-    // Move focus into the dialog for keyboard/screen-reader users.
+    prevFocusRef.current = document.activeElement;
     panelRef.current?.focus();
     return () => {
       document.removeEventListener('keydown', onKeyDown);
       document.body.style.overflow = prevOverflow;
+      prevFocusRef.current?.focus?.();
     };
   }, [onClose]);
 
