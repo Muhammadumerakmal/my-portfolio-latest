@@ -90,7 +90,7 @@ const HeroEmblem = ({ reduceMotion }) => (
     />
 
     {/* Glossy body */}
-    <div className="relative grid place-items-center w-[clamp(7.5rem,17vw,14.5rem)] aspect-square rounded-[2rem] overflow-hidden border border-foreground/15 bg-[radial-gradient(130%_130%_at_28%_18%,rgba(255,255,255,0.22),rgba(32,32,35,0.96)_42%,rgb(9,9,10)_100%)] shadow-[0_36px_70px_-18px_rgba(0,0,0,0.85),inset_0_1px_0_rgba(255,255,255,0.28),0_0_60px_-12px_rgb(var(--color-primary)/0.35)]">
+    <div className="relative grid place-items-center w-[clamp(7.5rem,17vw,14.5rem)] aspect-square rounded-[2rem] overflow-hidden border border-white/20 bg-[radial-gradient(130%_130%_at_28%_18%,rgb(82,82,90),rgb(30,30,34)_42%,rgb(9,9,10)_100%)] shadow-[0_36px_70px_-18px_rgba(0,0,0,0.9),inset_0_1px_0_rgba(255,255,255,0.3),0_0_60px_-12px_rgb(var(--color-primary)/0.35)]">
       <div
         aria-hidden="true"
         className="absolute -top-8 -right-8 w-32 h-32 rounded-full bg-primary/25 blur-2xl"
