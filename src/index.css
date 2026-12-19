@@ -5,11 +5,11 @@
 @layer base {
   /* Semantic color tokens as space-separated RGB channels so Tailwind's
      `<color>/<opacity>` utilities keep working. Dark is the default.
-     Palette: near-black monochrome studio look (reference: NOVATEK product
-     site) with a swappable accent — white by default. */
+     Palette: near-black studio look with a swappable accent — lime by
+     default (the original portfolio accent), white/black via "Mono". */
   :root,
   html.dark {
-    --color-primary: 255 255 255;
+    --color-primary: 163 255 18;
     --color-primary-fg: 8 8 8;
     --color-background: 5 5 5;
     --color-surface: 13 13 13;
@@ -21,7 +21,7 @@
   }
 
   html.light {
-    --color-primary: 12 12 12;
+    --color-primary: 77 124 15; /* lime-700 — readable on light surfaces */
     --color-primary-fg: 255 255 255;
     --color-background: 255 255 255;
     --color-surface: 244 244 246;
