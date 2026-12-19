@@ -1,34 +1,9 @@
-﻿import { useRef, useEffect } from 'react';
-import { motion, useInView, animate } from 'framer-motion';
+﻿import { motion } from 'framer-motion';
 import { aboutContent } from '../data/portfolioData';
 import { iconMap } from '../data/icons';
 import Card from '../components/Card';
+import CountUp from '../components/CountUp';
 import SectionHeading from '../components/SectionHeading';
-
-// Counts up from 0 to the number in `value` once scrolled into view,
-// preserving any suffix like "+" or "%".
-const CountUp = ({ value }) => {
-  const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: '-80px' });
-  const parts = String(value).match(/^(\d+)(.*)$/);
-  const target = parts ? parseInt(parts[1], 10) : null;
-  const suffix = parts ? parts[2] : '';
-
-  useEffect(() => {
-    if (!inView || target === null || !ref.current) return;
-    const node = ref.current;
-    const controls = animate(0, target, {
-      duration: 1.2,
-      ease: 'easeOut',
-      onUpdate: (v) => {
-        node.textContent = `${Math.round(v)}${suffix}`;
-      },
-    });
-    return () => controls.stop();
-  }, [inView, target, suffix]);
-
-  return <span ref={ref}>{target === null ? value : `0${suffix}`}</span>;
-};
 
 const About = () => {
   return (

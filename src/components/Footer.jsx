@@ -18,7 +18,7 @@ const Footer = () => {
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
           >
-            <h3 className="text-2xl font-bold mb-2">
+            <h3 className="headline-display text-2xl mb-2">
               <span className="text-primary">{footerContent.brandAccent}</span> {footerContent.brandRest}
             </h3>
             <p className="text-sm text-muted leading-relaxed">
@@ -39,7 +39,7 @@ const Footer = () => {
                 <li key={item.name}>
                   <a
                     href={item.href}
-                    className="text-sm text-muted hover:text-primary transition-colors"
+                    className="text-sm text-muted hover:text-primary transition-colors inline-block py-0.5"
                   >
                     {item.name}
                   </a>
@@ -66,11 +66,11 @@ const Footer = () => {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={social.label}
-                    className="p-3 bg-card rounded-xl border border-foreground/10 hover:border-primary/50 transition-all"
-                    whileHover={{ scale: 1.1, y: -2 }}
+                    className="group grid place-items-center w-11 h-11 bg-card rounded-xl border border-foreground/10 hover:border-primary/50 transition-colors"
+                    whileHover={{ scale: 1.08, y: -2 }}
                     whileTap={{ scale: 0.95 }}
                   >
-                    <Icon size={20} className="text-muted hover:text-primary transition-colors" />
+                    <Icon size={20} className="text-muted group-hover:text-primary transition-colors" />
                   </motion.a>
                 );
               })}

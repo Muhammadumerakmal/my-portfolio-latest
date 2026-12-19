@@ -141,7 +141,7 @@ const COMMANDS = {
     if (!found) {
       return { lines: [`accent: unknown color "${name}". Try: ${names.join(', ')}`] };
     }
-    return { lines: [`Accent set to ${found.name}.`], action: { type: 'accent', value: found.value } };
+    return { lines: [`Accent set to ${found.name}.`], action: { type: 'accent', value: found.key } };
   },
 
   goto: (args) => {
@@ -395,7 +395,7 @@ const Terminal = () => {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 10, scale: 0.95 }}
             transition={{ duration: 0.25 }}
-            className="fixed bottom-[4.75rem] right-6 z-[90] flex items-center gap-2 px-3 py-2 rounded-xl bg-card border border-primary/30 glow-soft text-sm"
+            className="fixed bottom-[4.75rem] left-6 z-[35] hidden md:flex items-center gap-2 px-3 py-2 rounded-xl bg-card border border-primary/30 glow-soft text-sm"
           >
             <span className="text-muted">
               psst — try the{' '}

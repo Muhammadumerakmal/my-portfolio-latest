@@ -64,27 +64,41 @@ const Projects = () => {
         >
           {categories.map((category) => {
             const isActive = activeCategory === category;
+            const count =
+              category === 'All'
+                ? projects.length
+                : projects.filter((p) => p.category === category).length;
             return (
               <motion.button
                 key={category}
                 type="button"
                 aria-pressed={isActive}
-                aria-label={`${category} projects, ${category === 'All' ? projects.length : projects.filter((p) => p.category === category).length}`}
+                aria-label={`${category} projects, ${count}`}
                 onClick={() => {
                   setActiveCategory(category);
                   setShowAll(false);
                 }}
-                whileHover={{ scale: 1.05 }}
+                whileHover={{ scale: 1.04 }}
                 whileTap={{ scale: 0.97 }}
-                className={`px-5 py-2 rounded-full text-sm font-medium border transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
+                className={`relative px-5 py-2 rounded-full text-sm font-medium border transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
                   isActive
-                    ? 'bg-primary/15 border-primary/40 text-primary'
-                    : 'bg-card border-foreground/10 text-muted hover:border-primary/30 hover:text-foreground'
+                    ? 'border-primary text-primary-fg'
+                    : 'bg-transparent border-foreground/15 text-muted hover:border-primary/40 hover:text-foreground'
                 }`}
               >
-                {category}
-                <span className="ml-2 text-xs opacity-60">
-                  {category === 'All' ? projects.length : projects.filter((p) => p.category === category).length}
+                {isActive && (
+                  <motion.span
+                    layoutId="project-filter-pill"
+                    transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                    className="absolute inset-0 rounded-full bg-primary"
+                    aria-hidden="true"
+                  />
+                )}
+                <span className="relative z-10 flex items-center">
+                  {category}
+                  <span className={`ml-2 text-xs ${isActive ? 'opacity-70' : 'opacity-60'}`}>
+                    {count}
+                  </span>
                 </span>
               </motion.button>
             );
@@ -98,10 +112,15 @@ const Projects = () => {
             <motion.div
               key={project.id}
               layout
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.9 }}
-              transition={{ delay: index * 0.06, duration: 0.4 }}
+              exit={{ opacity: 0, scale: 0.96 }}
+              transition={{
+                layout: { type: 'spring', stiffness: 380, damping: 34 },
+                opacity: { duration: 0.25, delay: index * 0.03 },
+                y: { duration: 0.35, delay: index * 0.03 },
+                scale: { duration: 0.2 },
+              }}
               className={project.featured ? 'md:col-span-2 md:row-span-2' : ''}
             >
               <Card className={`p-6 sm:p-8 h-full flex flex-col ${project.featured ? 'glow-border' : ''}`} glow={project.featured} tilt>

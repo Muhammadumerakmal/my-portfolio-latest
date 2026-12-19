@@ -1,21 +1,26 @@
 import { useEffect } from 'react';
-import { motion, useMotionValue, useSpring } from 'framer-motion';
+import { motion, useMotionValue, useSpring, useReducedMotion } from 'framer-motion';
 
 // Soft primary-color glow that trails the cursor. Pointer devices only.
 const CursorGlow = () => {
+  const reduceMotion = useReducedMotion();
   const x = useMotionValue(-200);
   const y = useMotionValue(-200);
   const springX = useSpring(x, { stiffness: 400, damping: 40 });
   const springY = useSpring(y, { stiffness: 400, damping: 40 });
 
   useEffect(() => {
+    if (reduceMotion) return;
     const move = (e) => {
+      if (e.pointerType === 'touch') return;
       x.set(e.clientX);
       y.set(e.clientY);
     };
     window.addEventListener('pointermove', move);
     return () => window.removeEventListener('pointermove', move);
-  }, [x, y]);
+  }, [x, y, reduceMotion]);
+
+  if (reduceMotion) return null;
 
   return (
     <motion.div

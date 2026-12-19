@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Palette, Check } from 'lucide-react';
-import { ACCENTS, applyAccent, getSavedAccent } from '../data/accents';
+import { ACCENTS, applyAccent, getSavedAccent, resolveAccent } from '../data/accents';
 
 const Swatch = ({ accent, active, onClick }) => (
   <button
@@ -10,10 +10,12 @@ const Swatch = ({ accent, active, onClick }) => (
     aria-label={`Accent color ${accent.name}`}
     aria-pressed={active}
     title={accent.name}
-    className="relative w-6 h-6 rounded-full border border-white/25 grid place-items-center transition-transform hover:scale-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-    style={{ backgroundColor: `rgb(${accent.value})` }}
+    className={`relative w-7 h-7 rounded-full border border-foreground/25 grid place-items-center transition-transform hover:scale-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
+      active ? 'ring-2 ring-offset-2 ring-offset-card ring-primary' : ''
+    }`}
+    style={{ backgroundColor: `rgb(${resolveAccent(accent)})` }}
   >
-    {active && <Check size={14} className="text-black" />}
+    {active && <Check size={14} className="text-primary-fg" aria-hidden="true" />}
   </button>
 );
 
@@ -30,9 +32,18 @@ const AccentPicker = ({ className = '' }) => {
     return () => window.removeEventListener('accentchange', sync);
   }, []);
 
-  const pick = (value) => {
-    setCurrent(value);
-    applyAccent(value);
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e) => {
+      if (e.key === 'Escape') setOpen(false);
+    };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [open]);
+
+  const pick = (key) => {
+    setCurrent(key);
+    applyAccent(key);
     setOpen(false);
   };
 
@@ -44,11 +55,11 @@ const AccentPicker = ({ className = '' }) => {
         aria-label="Change accent color"
         aria-expanded={open}
         title="Accent color"
-        whileHover={{ scale: 1.1 }}
-        whileTap={{ scale: 0.9 }}
+        whileHover={{ scale: 1.06 }}
+        whileTap={{ scale: 0.92 }}
         className={`grid place-items-center rounded-full text-foreground/70 hover:text-primary transition-colors ${className}`}
       >
-        <Palette size={18} />
+        <Palette size={17} aria-hidden="true" />
       </motion.button>
 
       <AnimatePresence>
@@ -65,14 +76,15 @@ const AccentPicker = ({ className = '' }) => {
               exit={{ opacity: 0, y: -8, scale: 0.95 }}
               transition={{ duration: 0.15 }}
               className="absolute right-0 top-full mt-3 z-50 p-3 rounded-2xl bg-card border border-foreground/10 glow-soft flex gap-2"
-              role="menu"
+              role="group"
+              aria-label="Accent colors"
             >
               {ACCENTS.map((a) => (
                 <Swatch
-                  key={a.value}
+                  key={a.key}
                   accent={a}
-                  active={a.value === current}
-                  onClick={() => pick(a.value)}
+                  active={a.key === current}
+                  onClick={() => pick(a.key)}
                 />
               ))}
             </motion.div>
