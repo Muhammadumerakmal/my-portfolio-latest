@@ -5,28 +5,29 @@
 @layer base {
   /* Semantic color tokens as space-separated RGB channels so Tailwind's
      `<color>/<opacity>` utilities keep working. Dark is the default.
-     Palette: near-black studio look with a single lime accent. */
+     Palette: monochrome studio look — near-black charcoal, soft white type,
+     and a single white accent (black in light theme), after the reference. */
   :root,
   html.dark {
-    --color-primary: 163 255 18;
-    --color-primary-fg: 8 8 8;
-    --color-background: 5 5 5;
-    --color-surface: 13 13 13;
-    --color-card: 18 18 18;
-    --color-muted: 154 154 162;
-    --color-foreground: 250 250 250;
+    --color-primary: 255 255 255;
+    --color-primary-fg: 9 9 11;
+    --color-background: 8 8 10;
+    --color-surface: 13 13 15;
+    --color-card: 18 18 20;
+    --color-muted: 148 148 156;
+    --color-foreground: 235 235 238;
     --color-border: rgba(255, 255, 255, 0.12);
-    --glass-bg: rgba(14, 14, 14, 0.62);
+    --glass-bg: rgba(16, 16, 18, 0.62);
   }
 
   html.light {
-    --color-primary: 77 124 15; /* lime-700 — readable on light surfaces */
+    --color-primary: 9 9 11; /* near-black — inverted monochrome accent */
     --color-primary-fg: 255 255 255;
-    --color-background: 255 255 255;
-    --color-surface: 244 244 246;
+    --color-background: 250 250 251;
+    --color-surface: 241 241 243;
     --color-card: 255 255 255;
-    --color-muted: 82 82 91;
-    --color-foreground: 10 10 10;
+    --color-muted: 88 88 96;
+    --color-foreground: 18 18 20;
     --color-border: rgba(0, 0, 0, 0.12);
     --glass-bg: rgba(255, 255, 255, 0.72);
   }
@@ -45,17 +46,19 @@
     color: rgb(var(--color-primary-fg));
   }
 
-  /* Subtle fixed dotted-grid texture behind everything, so the page reads as a
-     composed surface rather than a flat void. Very low contrast in both themes;
-     purely decorative and non-interactive. */
+  /* Subtle fixed studio hairlines + dotted grid behind everything, so the page
+     reads as a composed surface rather than a flat void. Very low contrast in
+     both themes; purely decorative and non-interactive. */
   body::before {
     content: "";
     position: fixed;
     inset: 0;
     z-index: -1;
     pointer-events: none;
-    background-image: radial-gradient(rgb(var(--color-foreground) / 0.05) 1px, transparent 1px);
-    background-size: 34px 34px;
+    background-image:
+      linear-gradient(to right, rgb(var(--color-foreground) / 0.035) 1px, transparent 1px),
+      radial-gradient(rgb(var(--color-foreground) / 0.05) 1px, transparent 1px);
+    background-size: 96px 100%, 34px 34px;
     -webkit-mask-image: radial-gradient(ellipse at center, black, transparent 85%);
     mask-image: radial-gradient(ellipse at center, black, transparent 85%);
   }

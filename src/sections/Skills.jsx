@@ -15,11 +15,11 @@ const overviewStats = [
 ];
 
 const skillCategories = [
-  { key: 'backend', title: 'Backend', icon: Server, color: 'text-blue-600 dark:text-blue-400' },
-  { key: 'frontend', title: 'Frontend', icon: Palette, color: 'text-purple-600 dark:text-purple-400' },
+  { key: 'backend', title: 'Backend', icon: Server, color: 'text-primary' },
+  { key: 'frontend', title: 'Frontend', icon: Palette, color: 'text-primary' },
   { key: 'ai', title: 'AI & ML', icon: Brain, color: 'text-primary' },
-  { key: 'database', title: 'Database', icon: Database, color: 'text-green-600 dark:text-green-400' },
-  { key: 'devops', title: 'DevOps', icon: Code2, color: 'text-orange-600 dark:text-orange-400' },
+  { key: 'database', title: 'Database', icon: Database, color: 'text-primary' },
+  { key: 'devops', title: 'DevOps', icon: Code2, color: 'text-primary' },
 ];
 
 // Flat list of every technology, de-duplicated, for the marquee strip.

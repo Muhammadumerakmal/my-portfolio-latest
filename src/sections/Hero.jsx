@@ -103,7 +103,7 @@ const HeroEmblem = ({ reduceMotion }) => (
         aria-hidden="true"
         className="absolute inset-x-6 top-0 h-px bg-gradient-to-r from-transparent via-white/60 to-transparent"
       />
-      <span className="headline-display relative text-[clamp(2.4rem,6.2vw,5.25rem)] leading-none text-foreground">
+      <span className="headline-display relative text-[clamp(2.4rem,6.2vw,5.25rem)] leading-none text-white">
         UA
       </span>
     </div>

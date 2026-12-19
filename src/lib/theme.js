@@ -16,7 +16,7 @@ export const setTheme = (theme) => {
     /* storage unavailable — ignore */
   }
   const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.setAttribute('content', theme === 'light' ? '#ffffff' : '#000000');
+  if (meta) meta.setAttribute('content', theme === 'light' ? '#fafafb' : '#08080a');
   // Let any mounted toggle re-sync its icon when the theme is changed elsewhere
   // (e.g. from the command palette or terminal).
   window.dispatchEvent(new CustomEvent('themechange', { detail: theme }));
