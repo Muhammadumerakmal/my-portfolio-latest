@@ -79,16 +79,6 @@ const HeroEmblem = ({ reduceMotion }) => (
       aria-hidden="true"
       className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[165%] aspect-square rounded-full bg-[radial-gradient(circle,rgb(var(--color-primary)/0.22),transparent_62%)] blur-2xl"
     />
-    {/* Orbit rings */}
-    <div
-      aria-hidden="true"
-      className="absolute -inset-4 sm:-inset-6 rounded-[2.75rem] border border-foreground/10"
-    />
-    <div
-      aria-hidden="true"
-      className="absolute -inset-4 sm:-inset-6 rounded-[2.75rem] border border-primary/25 [mask-image:linear-gradient(140deg,black,transparent_48%)]"
-    />
-
     {/* Glossy body */}
     <div className="relative grid place-items-center w-[clamp(7.5rem,17vw,14.5rem)] aspect-square rounded-[2rem] overflow-hidden border border-white/20 bg-[radial-gradient(130%_130%_at_28%_18%,rgb(82,82,90),rgb(30,30,34)_42%,rgb(9,9,10)_100%)] shadow-[0_36px_70px_-18px_rgba(0,0,0,0.9),inset_0_1px_0_rgba(255,255,255,0.3),0_0_60px_-12px_rgb(var(--color-primary)/0.35)]">
       <div
