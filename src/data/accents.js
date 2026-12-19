@@ -1,17 +1,18 @@
 // Live-swappable accent colors. Each accent carries a dark- and light-theme
 // value (space-separated RGB channels) so colored accents stay readable when
-// the theme flips. "mono" is the default and comes straight from index.css.
+// the theme flips. "lime" is the default and comes straight from index.css;
+// "mono" (white/black) stays available in the picker.
 export const ACCENTS = [
-  { name: 'Mono', key: 'mono', dark: '255 255 255', light: '12 12 12' },
   { name: 'Lime', key: 'lime', dark: '163 255 18', light: '77 124 15' },
   { name: 'Cyan', key: 'cyan', dark: '34 211 238', light: '14 116 144' },
   { name: 'Violet', key: 'violet', dark: '167 139 250', light: '109 40 217' },
   { name: 'Amber', key: 'amber', dark: '251 191 36', light: '180 83 9' },
   { name: 'Rose', key: 'rose', dark: '251 113 133', light: '190 18 60' },
   { name: 'Sky', key: 'sky', dark: '56 189 248', light: '3 105 161' },
+  { name: 'Mono', key: 'mono', dark: '255 255 255', light: '12 12 12' },
 ];
 
-export const DEFAULT_ACCENT = 'mono';
+export const DEFAULT_ACCENT = 'lime';
 
 const isLightTheme = () =>
   typeof document !== 'undefined' && document.documentElement.classList.contains('light');
@@ -38,7 +39,7 @@ const normalize = (value) => {
 };
 
 // Apply an accent by overriding the CSS variable on <html>. For the default
-// mono accent we *remove* the inline override so the theme's own light/dark
+// lime accent we *remove* the inline override so the theme's own light/dark
 // values take over again.
 export const applyAccent = (value, { persist = true } = {}) => {
   const entry = normalize(value);

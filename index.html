@@ -21,10 +21,13 @@
           document.documentElement.classList.add(t);
           var m = document.querySelector('meta[name="theme-color"]');
           if (m) m.setAttribute('content', t === 'light' ? '#ffffff' : '#000000');
-          // Accent names map to theme-tuned RGB channels (mono is the CSS default).
-          var accentDark = { lime: '163 255 18', cyan: '34 211 238', violet: '167 139 250', amber: '251 191 36', rose: '251 113 133', sky: '56 189 248' };
-          var accentLight = { lime: '77 124 15', cyan: '14 116 144', violet: '109 40 217', amber: '180 83 9', rose: '190 18 60', sky: '3 105 161' };
+          // Non-default accents map to theme-tuned RGB channels (lime is the CSS default).
+          var accentDark = { mono: '255 255 255', cyan: '34 211 238', violet: '167 139 250', amber: '251 191 36', rose: '251 113 133', sky: '56 189 248' };
+          var accentLight = { mono: '12 12 12', cyan: '14 116 144', violet: '109 40 217', amber: '180 83 9', rose: '190 18 60', sky: '3 105 161' };
+          // Legacy RGB values stored by older versions map to their accent key.
+          var legacy = { '34 211 238': 'cyan', '167 139 250': 'violet', '251 191 36': 'amber', '251 113 133': 'rose', '56 189 248': 'sky' };
           var a = localStorage.getItem('accent');
+          if (a && legacy[a]) a = legacy[a];
           if (a) {
             var table = t === 'light' ? accentLight : accentDark;
             if (table[a]) document.documentElement.style.setProperty('--color-primary', table[a]);
