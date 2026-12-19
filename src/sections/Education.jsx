@@ -104,7 +104,7 @@ const Education = () => {
                   <p className="text-sm text-muted mt-1">Course completions, professional learning, and event participation.</p>
                 </div>
               </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 2xl:grid-cols-3 gap-4 auto-rows-fr">
+              <div className="grid grid-cols-1 sm:grid-cols-2 2xl:grid-cols-3 gap-4 items-start">
                 {certifications.map((cert, index) => (
                   <motion.article
                     key={cert.name}
@@ -112,7 +112,7 @@ const Education = () => {
                     whileInView={{ opacity: 1, x: 0 }}
                     viewport={{ once: true }}
                     transition={{ delay: index * 0.1, duration: 0.5 }}
-                    className="flex h-full min-w-0 flex-col p-4 rounded-xl bg-surface/50 border border-foreground/5 hover:border-primary/20 transition-colors"
+                    className="flex min-w-0 flex-col p-4 rounded-xl bg-surface/50 border border-foreground/5 hover:border-primary/20 transition-colors"
                   >
                     {cert.image && (
                       <a
