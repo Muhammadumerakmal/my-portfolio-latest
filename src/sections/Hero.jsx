@@ -64,48 +64,6 @@ const TypewriterRoles = ({ roles, className = '' }) => {
   );
 };
 
-// Centerpiece "product" of the hero: a glossy monogram emblem that sits in
-// front of the giant background wordmark, with a spotlight halo, a thin orbit
-// ring, and a soft floor shadow — echoing the reference's product-in-front-of-
-// type composition.
-const HeroEmblem = ({ reduceMotion }) => (
-  <motion.div
-    className="relative"
-    animate={reduceMotion ? undefined : { y: [0, -10, 0] }}
-    transition={{ duration: 7, repeat: Infinity, ease: 'easeInOut' }}
-  >
-    {/* Spotlight halo */}
-    <div
-      aria-hidden="true"
-      className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[165%] aspect-square rounded-full bg-[radial-gradient(circle,rgb(var(--color-primary)/0.22),transparent_62%)] blur-2xl"
-    />
-    {/* Glossy body */}
-    <div className="relative grid place-items-center w-[clamp(7.5rem,17vw,14.5rem)] aspect-square rounded-[2rem] overflow-hidden border border-white/20 bg-[radial-gradient(130%_130%_at_28%_18%,rgb(82,82,90),rgb(30,30,34)_42%,rgb(9,9,10)_100%)] shadow-[0_36px_70px_-18px_rgba(0,0,0,0.9),inset_0_1px_0_rgba(255,255,255,0.3),0_0_60px_-12px_rgb(var(--color-primary)/0.35)]">
-      <div
-        aria-hidden="true"
-        className="absolute -top-8 -right-8 w-32 h-32 rounded-full bg-primary/25 blur-2xl"
-      />
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 opacity-[0.14] [background-image:radial-gradient(rgb(var(--color-foreground))_1px,transparent_1px)] [background-size:14px_14px]"
-      />
-      <div
-        aria-hidden="true"
-        className="absolute inset-x-6 top-0 h-px bg-gradient-to-r from-transparent via-white/60 to-transparent"
-      />
-      <span className="headline-display relative text-[clamp(2.4rem,6.2vw,5.25rem)] leading-none text-white">
-        UA
-      </span>
-    </div>
-
-    {/* Floor shadow */}
-    <div
-      aria-hidden="true"
-      className="absolute -bottom-4 left-1/2 -translate-x-1/2 w-[72%] h-4 rounded-[100%] bg-black/70 blur-lg"
-    />
-  </motion.div>
-);
-
 const Hero = () => {
   const reduceMotion = useReducedMotion();
   const slides = hero.slides;
@@ -334,11 +292,6 @@ const Hero = () => {
                   {current.word.toUpperCase()}
                 </motion.div>
               </AnimatePresence>
-            </div>
-
-            {/* Centerpiece sits in front of the word, like the reference product */}
-            <div className="absolute inset-0 z-20 grid place-items-center pointer-events-none">
-              <HeroEmblem reduceMotion={reduceMotion} />
             </div>
           </div>
         </div>
