@@ -18,7 +18,7 @@ const Services = () => {
           subtitle={servicesMeta.subtitle}
         />
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 auto-rows-fr gap-6">
           {services.map((service, index) => {
             const Icon = iconMap[service.icon];
             return (

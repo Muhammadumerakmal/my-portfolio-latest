@@ -3,7 +3,6 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X, Search } from 'lucide-react';
 import { navigation } from '../data/portfolioData';
 import ThemeToggle from './ThemeToggle';
-import AccentPicker from './AccentPicker';
 
 // Show the platform-correct modifier in the ⌘K hint chip.
 const isMac =
@@ -201,7 +200,6 @@ const Navbar = () => {
             >
               <Search size={16} aria-hidden="true" />
             </button>
-            <AccentPicker className="w-10 h-10 rounded-full border border-foreground/15 hover:border-primary/50" />
             <ThemeToggle className="w-10 h-10 rounded-full border border-foreground/15 hover:border-primary/50" />
           </div>
         </motion.nav>
@@ -221,7 +219,6 @@ const Navbar = () => {
           }}
         />
         <div className="flex items-center gap-2">
-          <AccentPicker className="w-11 h-11 rounded-full border border-foreground/15" />
           <ThemeToggle className="w-11 h-11 rounded-full border border-foreground/15" />
           <button
             ref={menuButtonRef}

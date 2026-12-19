@@ -6,7 +6,6 @@ import {
   Sun,
   FileText,
   TerminalSquare,
-  Palette,
   ArrowRight,
   FolderGit2,
   Link2,
@@ -14,7 +13,6 @@ import {
 } from 'lucide-react';
 import { track } from '@vercel/analytics';
 import { navigation, personalInfo } from '../data/portfolioData';
-import { ACCENTS, applyAccent, resolveAccent } from '../data/accents';
 import { toggleTheme } from '../lib/theme';
 
 // A discoverable, keyboard-first navigator (⌘K / Ctrl+K). Complements the
@@ -88,16 +86,6 @@ const CommandPalette = () => {
       },
     ];
 
-    const accents = ACCENTS.map((a) => ({
-      id: `accent-${a.name}`,
-      group: 'Accent color',
-      label: `Accent: ${a.name}`,
-      keywords: `accent color theme ${a.name}`,
-      icon: Palette,
-      swatch: resolveAccent(a),
-      onSelect: () => applyAccent(a.key),
-    }));
-
     const links = [
       {
         id: 'github',
@@ -127,7 +115,7 @@ const CommandPalette = () => {
       },
     ];
 
-    return [...nav, ...actions, ...accents, ...links];
+    return [...nav, ...actions, ...links];
   }, [go]);
 
   const filtered = useMemo(() => {
@@ -273,15 +261,7 @@ const CommandPalette = () => {
                         isActive ? 'bg-primary/15 text-foreground' : 'text-muted hover:text-foreground'
                       }`}
                     >
-                      {cmd.swatch ? (
-                        <span
-                          className="w-4 h-4 rounded-full border border-foreground/20 shrink-0"
-                          style={{ backgroundColor: `rgb(${cmd.swatch})` }}
-                          aria-hidden="true"
-                        />
-                      ) : (
-                        <Icon size={17} className={isActive ? 'text-primary' : ''} aria-hidden="true" />
-                      )}
+                      <Icon size={17} className={isActive ? 'text-primary' : ''} aria-hidden="true" />
                       <span className="flex-1 text-sm font-medium">{cmd.label}</span>
                       {isActive && (
                         <CornerDownLeft size={15} className="text-primary shrink-0" aria-hidden="true" />

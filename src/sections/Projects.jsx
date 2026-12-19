@@ -11,7 +11,7 @@ import SectionHeading from '../components/SectionHeading';
 // so the chips never drift out of sync with the projects themselves.
 const categories = ['All', ...Array.from(new Set(projects.map((p) => p.category).filter(Boolean)))];
 
-const INITIAL_COUNT = 6; // featured (2x2) + 2 beside it + 3 below fills the grid exactly
+const INITIAL_COUNT = 6; // two full rows of the 3-column grid
 
 const Projects = () => {
   const [activeCategory, setActiveCategory] = useState('All');
@@ -105,8 +105,8 @@ const Projects = () => {
           })}
         </motion.div>
 
-        {/* Bento Grid Layout */}
-        <motion.div layout className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {/* Uniform project grid — every card is the same size */}
+        <motion.div layout className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 auto-rows-fr gap-6">
           <AnimatePresence mode="popLayout">
           {visibleProjects.map((project, index) => (
             <motion.div
@@ -121,16 +121,15 @@ const Projects = () => {
                 y: { duration: 0.35, delay: index * 0.03 },
                 scale: { duration: 0.2 },
               }}
-              className={project.featured ? 'md:col-span-2 md:row-span-2' : ''}
             >
               <Card className={`p-6 sm:p-8 h-full flex flex-col ${project.featured ? 'glow-border' : ''}`} glow={project.featured} tilt>
-                <div className={`group -mx-6 sm:-mx-8 -mt-6 sm:-mt-8 mb-6 overflow-hidden border-b border-foreground/5 relative ${project.featured ? 'lg:flex-1 lg:min-h-0 lg:max-h-[36rem]' : ''}`}>
+                <div className="group -mx-6 sm:-mx-8 -mt-6 sm:-mt-8 mb-6 overflow-hidden border-b border-foreground/5 relative aspect-[16/10]">
                   {project.image ? (
                     <button
                       type="button"
                       onClick={() => setLightbox({ src: project.image, title: project.title })}
                       aria-label={`Enlarge ${project.title} screenshot`}
-                      className={`block w-full cursor-zoom-in ${project.featured ? 'lg:h-full' : ''} focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-primary`}
+                      className="block w-full h-full cursor-zoom-in focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-primary"
                     >
                       <img
                         src={project.image}
@@ -139,7 +138,7 @@ const Projects = () => {
                         decoding="async"
                         width={1280}
                         height={800}
-                        className={`w-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-105 ${project.featured ? 'h-64 sm:h-80 lg:h-full' : 'h-40'}`}
+                        className="w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-105"
                       />
                       <span
                         aria-hidden="true"
@@ -153,7 +152,7 @@ const Projects = () => {
                     // live/code badge so every card has a consistent header.
                     <div
                       aria-hidden="true"
-                      className={`relative w-full flex items-center justify-center overflow-hidden bg-gradient-to-br from-primary/25 via-card to-surface ${project.featured ? 'h-64 sm:h-80 lg:h-full' : 'h-40'}`}
+                      className="relative w-full h-full flex items-center justify-center overflow-hidden bg-gradient-to-br from-primary/25 via-card to-surface"
                     >
                       <div className="absolute inset-0 opacity-30 [background-image:radial-gradient(circle_at_1px_1px,currentColor_1px,transparent_0)] [background-size:18px_18px] text-primary/40" />
                       <span className="relative text-5xl font-black tracking-tight text-primary/60 select-none">
@@ -167,25 +166,25 @@ const Projects = () => {
                     </div>
                   )}
                 </div>
-                <div className={`flex-1 ${project.featured ? 'lg:flex-none' : ''}`}>
+                <div className="flex-1">
                   {project.featured && (
                     <motion.span
-                      className="inline-block px-3 py-1 bg-primary/10 border border-primary/30 rounded-full text-xs font-semibold text-primary mb-4"
+                      className="inline-block px-3 py-1 bg-primary/10 border border-primary/30 rounded-full text-xs font-semibold text-primary mb-3"
                       whileHover={{ scale: 1.05 }}
                     >
                       Featured
                     </motion.span>
                   )}
 
-                  <h3 className={`font-bold mb-3 ${project.featured ? 'text-3xl' : 'text-xl'}`}>
+                  <h3 className="font-bold mb-2 text-xl">
                     {project.title}
                   </h3>
 
-                  <p className={`text-muted leading-relaxed mb-6 ${project.featured ? 'text-base' : 'text-sm'}`}>
+                  <p className="text-muted leading-relaxed mb-5 text-sm">
                     {project.description}
                   </p>
 
-                  <div className="flex flex-wrap gap-2 mb-6">
+                  <div className="flex flex-wrap gap-2 mb-5">
                     {project.tech.map((tech, i) => (
                       <motion.span
                         key={i}
@@ -194,9 +193,7 @@ const Projects = () => {
                         viewport={{ once: true }}
                         transition={{ delay: index * 0.1 + i * 0.05 }}
                         whileHover={{ scale: 1.05 }}
-                        className={`px-3 py-1 bg-surface border border-foreground/10 rounded-lg font-medium text-primary ${
-                          project.featured ? 'text-sm' : 'text-xs'
-                        }`}
+                        className="px-3 py-1 bg-surface border border-foreground/10 rounded-lg font-medium text-primary text-xs"
                       >
                         {tech}
                       </motion.span>

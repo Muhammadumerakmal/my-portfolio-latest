@@ -5,8 +5,7 @@
 @layer base {
   /* Semantic color tokens as space-separated RGB channels so Tailwind's
      `<color>/<opacity>` utilities keep working. Dark is the default.
-     Palette: near-black studio look with a swappable accent — lime by
-     default (the original portfolio accent), white/black via "Mono". */
+     Palette: near-black studio look with a single lime accent. */
   :root,
   html.dark {
     --color-primary: 163 255 18;
