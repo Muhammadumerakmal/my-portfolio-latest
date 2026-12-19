@@ -107,7 +107,7 @@ export const aboutContent = {
       description:
         "Scalable systems with Node.js, FastAPI, and microservices patterns.",
       icon: "Zap",
-      color: "text-yellow-600 dark:text-yellow-400",
+      color: "text-primary",
     },
     {
       title: "AI Integration",
@@ -121,7 +121,7 @@ export const aboutContent = {
       description:
         "End-to-end solutions with MERN stack, modern UI, and production deployment.",
       icon: "Rocket",
-      color: "text-blue-600 dark:text-blue-400",
+      color: "text-primary",
     },
   ],
 };

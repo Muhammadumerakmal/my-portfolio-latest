@@ -85,7 +85,7 @@ const Testimonials = () => {
         </motion.div>
 
         <div
-          className={`grid gap-6 ${
+          className={`grid gap-6 auto-rows-fr ${
             testimonials.length === 1
               ? 'max-w-2xl mx-auto'
               : 'md:grid-cols-2 lg:grid-cols-3'
@@ -98,6 +98,7 @@ const Testimonials = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: i * 0.1, duration: 0.5 }}
+              className="h-full"
             >
               <Card className="p-6 sm:p-8 h-full flex flex-col" glow={i === 0}>
                 <Quote className="text-primary/40 mb-4" size={32} aria-hidden="true" />

@@ -168,20 +168,20 @@ const Contact = () => {
             transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
             className="space-y-6 min-w-0"
           >
-            <Card className="p-6 sm:p-8" glow>
+            <Card className="p-5 sm:p-8" glow>
               <h3 className="text-2xl font-bold mb-6">Contact Information</h3>
               <div className="space-y-6">
-                <div className="flex items-center gap-2 sm:gap-3 p-3 sm:p-4 rounded-xl bg-surface/50 border border-foreground/10 hover:border-primary/30 transition-all group">
+                <div className="flex items-center gap-2 sm:gap-3 p-2.5 sm:p-4 rounded-xl bg-surface/50 border border-foreground/10 hover:border-primary/30 transition-all group">
                   <a
                     href={`mailto:${personalInfo.email}`}
-                    className="flex items-start gap-3 sm:gap-4 min-w-0 flex-1"
+                    className="flex items-start gap-2.5 sm:gap-4 min-w-0 flex-1"
                   >
-                    <div className="p-2.5 sm:p-3 bg-primary/10 rounded-xl border border-primary/20 group-hover:scale-110 transition-transform">
+                    <div className="p-2 sm:p-3 bg-primary/10 rounded-xl border border-primary/20 shrink-0 group-hover:scale-110 transition-transform">
                       <Mail className="text-primary" size={20} aria-hidden="true" />
                     </div>
                     <div className="min-w-0">
                       <p className="text-xs sm:text-sm text-muted mb-1">Email</p>
-                      <p className="text-sm sm:text-base font-medium break-words group-hover:text-primary transition-colors">
+                      <p className="text-[13px] sm:text-base font-medium break-words group-hover:text-primary transition-colors">
                         {personalInfo.email}
                       </p>
                     </div>
@@ -205,7 +205,7 @@ const Contact = () => {
                   className="flex items-start gap-3 sm:gap-4 p-3 sm:p-4 rounded-xl bg-surface/50 border border-foreground/10 hover:border-primary/30 transition-all group"
                   whileHover={{ x: 4 }}
                 >
-                  <div className="p-2.5 sm:p-3 bg-primary/10 rounded-xl border border-primary/20 group-hover:scale-110 transition-transform">
+                  <div className="p-2.5 sm:p-3 bg-primary/10 rounded-xl border border-primary/20 shrink-0 group-hover:scale-110 transition-transform">
                     <Link2 className="text-primary" size={20} aria-hidden="true" />
                   </div>
                   <div className="min-w-0">
@@ -221,7 +221,7 @@ const Contact = () => {
                   viewport={{ once: true }}
                   transition={{ delay: 0.2 }}
                 >
-                  <div className="p-2.5 sm:p-3 bg-primary/10 rounded-xl border border-primary/20">
+                  <div className="p-2.5 sm:p-3 bg-primary/10 rounded-xl border border-primary/20 shrink-0">
                     <MapPin className="text-primary" size={20} aria-hidden="true" />
                   </div>
                   <div className="min-w-0">

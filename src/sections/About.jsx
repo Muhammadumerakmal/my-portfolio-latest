@@ -50,7 +50,7 @@ const About = () => {
                     viewport={{ once: true }}
                     transition={{ delay: index * 0.1 }}
                     whileHover={{ scale: 1.05, y: -2 }}
-                    className="px-4 py-2 bg-card rounded-lg border border-primary/20 text-sm font-medium text-primary cursor-default"
+                    className="px-4 py-2 bg-card rounded-full border border-primary/20 text-sm font-medium text-primary cursor-default"
                   >
                     {tech}
                   </motion.span>
@@ -60,7 +60,7 @@ const About = () => {
           </motion.div>
 
           {/* Right Side - Highlight Cards */}
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-2 gap-4 auto-rows-fr">
             {aboutContent.stats.map((stat, index) => (
               <motion.div
                 key={index}
@@ -68,8 +68,9 @@ const About = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.1, duration: 0.5 }}
+                className="h-full"
               >
-                <Card className="p-6 md:p-8 text-center" glow>
+                <Card className="p-6 md:p-8 text-center h-full" glow>
                   <motion.h3
                     className="text-4xl md:text-5xl font-bold text-primary mb-2"
                     whileHover={{ scale: 1.1 }}
@@ -85,7 +86,7 @@ const About = () => {
         </div>
 
         {/* Bottom Feature Cards */}
-        <div className="grid md:grid-cols-3 gap-6 mt-16">
+        <div className="grid md:grid-cols-3 gap-6 mt-16 auto-rows-fr">
           {aboutContent.features.map((feature, index) => {
             const Icon = iconMap[feature.icon];
             return (
@@ -95,10 +96,11 @@ const About = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.1, duration: 0.5 }}
+                className="h-full"
               >
                 <Card className="p-6 sm:p-8 h-full">
-                  <div className="p-4 bg-primary/10 rounded-xl border border-primary/20 w-fit mb-4">
-                    <Icon size={32} className={feature.color} />
+                  <div className="p-3 bg-primary/10 rounded-xl border border-primary/20 w-fit mb-4">
+                    <Icon size={24} className={feature.color} />
                   </div>
                   <h4 className="text-xl font-bold mb-3">{feature.title}</h4>
                   <p className="text-muted leading-relaxed">{feature.description}</p>

@@ -154,7 +154,7 @@ const GitHubActivity = () => {
         </motion.div>
 
         {/* Stat tiles */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6 auto-rows-fr">
           {stats.map((stat, i) => {
             const Icon = stat.icon;
             return (
@@ -164,6 +164,7 @@ const GitHubActivity = () => {
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.08, duration: 0.4 }}
+                className="h-full"
               >
                 <Card className="p-5 sm:p-6 h-full text-center">
                   <Icon className="text-primary mx-auto mb-2" size={22} aria-hidden="true" />
@@ -181,9 +182,9 @@ const GitHubActivity = () => {
           })}
         </div>
 
-        <div className="grid md:grid-cols-2 gap-6">
+        <div className="grid md:grid-cols-2 gap-6 auto-rows-fr">
           {/* Languages */}
-          <Card className="p-6 sm:p-8" glow>
+          <Card className="p-6 sm:p-8 h-full" glow>
             <h3 className="text-xl font-bold mb-6">Most-used languages</h3>
             <div className="space-y-4">
               {data.languages.map(([name, count], i) => (
@@ -214,7 +215,7 @@ const GitHubActivity = () => {
           </Card>
 
           {/* Recently shipped */}
-          <Card className="p-6 sm:p-8">
+          <Card className="p-6 sm:p-8 h-full">
             <h3 className="text-xl font-bold mb-6">Recently shipped</h3>
             {data.recent.length > 0 ? (
               <div className="space-y-3">

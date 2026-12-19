@@ -57,8 +57,8 @@ const Skills = () => {
           </div>
         </div>
 
-        {/* Bento Grid Layout */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {/* Equal skill cards */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 auto-rows-fr">
           {skillCategories.map((category, index) => {
             const Icon = category.icon;
             const categorySkills = skills[category.key] || [];
@@ -70,7 +70,7 @@ const Skills = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.1, duration: 0.5 }}
-                className={index === 2 ? 'md:col-span-2 lg:col-span-1' : ''}
+                className="h-full"
               >
                 <Card className="p-6 sm:p-8 h-full" hover glow={category.key === 'ai'}>
                   <div className="flex items-center gap-3 mb-6">

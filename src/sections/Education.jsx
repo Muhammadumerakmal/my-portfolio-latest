@@ -104,7 +104,7 @@ const Education = () => {
                   <p className="text-sm text-muted mt-1">Course completions, professional learning, and event participation.</p>
                 </div>
               </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 2xl:grid-cols-3 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 2xl:grid-cols-3 gap-4 auto-rows-fr">
                 {certifications.map((cert, index) => (
                   <motion.article
                     key={cert.name}

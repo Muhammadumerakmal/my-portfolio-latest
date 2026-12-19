@@ -193,7 +193,7 @@ const Projects = () => {
                         viewport={{ once: true }}
                         transition={{ delay: index * 0.1 + i * 0.05 }}
                         whileHover={{ scale: 1.05 }}
-                        className="px-3 py-1 bg-surface border border-foreground/10 rounded-lg font-medium text-primary text-xs"
+                        className="px-3 py-1 bg-surface border border-foreground/10 rounded-full font-medium text-primary text-xs"
                       >
                         {tech}
                       </motion.span>
