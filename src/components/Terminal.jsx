@@ -205,6 +205,8 @@ const Terminal = () => {
   }, []);
 
   // Nudge first-time visitors toward the terminal (once, then remembered).
+  // Waits until the hero is scrolled out of view so the hint never covers
+  // the hero's own bottom controls.
   useEffect(() => {
     let seen = false;
     try {
@@ -213,15 +215,34 @@ const Terminal = () => {
       /* ignore */
     }
     if (seen) return;
-    const t = setTimeout(() => setShowHint(true), 4000);
-    // Auto-dismiss so the hint never lingers over page content.
-    const hide = setTimeout(() => {
-      setShowHint(false);
-      try { localStorage.setItem('terminalHintSeen', '1'); } catch { /* ignore */ }
-    }, 12000);
+
+    const pastHero = () => window.scrollY > window.innerHeight * 0.85;
+    let hide;
+
+    const onScroll = () => {
+      if (!pastHero()) return;
+      window.removeEventListener('scroll', onScroll);
+      let dismissed = false;
+      try {
+        dismissed = localStorage.getItem('terminalHintSeen') === '1';
+      } catch {
+        /* ignore */
+      }
+      if (dismissed) return;
+      setShowHint(true);
+      // Auto-dismiss so the hint never lingers over page content.
+      hide = setTimeout(() => {
+        setShowHint(false);
+        try { localStorage.setItem('terminalHintSeen', '1'); } catch { /* ignore */ }
+      }, 9000);
+    };
+
+    onScroll();
+    if (!pastHero()) window.addEventListener('scroll', onScroll, { passive: true });
+
     return () => {
-      clearTimeout(t);
       clearTimeout(hide);
+      window.removeEventListener('scroll', onScroll);
     };
   }, []);
 
@@ -395,7 +416,7 @@ const Terminal = () => {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 10, scale: 0.95 }}
             transition={{ duration: 0.25 }}
-            className="fixed bottom-[4.75rem] left-6 z-[35] hidden md:flex items-center gap-2 px-3 py-2 rounded-xl bg-card border border-primary/30 glow-soft text-sm"
+            className="fixed bottom-[4.75rem] right-6 z-[35] hidden md:flex items-center gap-2 px-3 py-2 rounded-xl bg-card border border-primary/30 glow-soft text-sm"
           >
             <span className="text-muted">
               psst — try the{' '}

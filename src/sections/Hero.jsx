@@ -4,17 +4,13 @@ import {
   AnimatePresence,
   useMotionValue,
   useMotionTemplate,
-  useSpring,
-  useTransform,
   useReducedMotion,
 } from 'framer-motion';
 import {
   ArrowRight,
-  ArrowUpRight,
   ChevronLeft,
   ChevronRight,
   FileText,
-  Check,
   Server,
   Bot,
   Layers,
@@ -24,7 +20,6 @@ import { track } from '@vercel/analytics';
 import Button from '../components/Button';
 import StatusCard from '../components/StatusCard';
 import { personalInfo, hero } from '../data/portfolioData';
-import { ACCENTS, applyAccent, getSavedAccent, resolveAccent } from '../data/accents';
 
 const EASE = [0.22, 1, 0.36, 1];
 const CAP_ICONS = { Server, Bot, Layers, Workflow };
@@ -75,14 +70,6 @@ const Hero = () => {
   const total = slides.length;
   const [slide, setSlide] = useState(0);
   const [paused, setPaused] = useState(false);
-  const [accent, setAccent] = useState(getSavedAccent);
-
-  // Keep the hero's swatch panel in sync with accent changes made elsewhere.
-  useEffect(() => {
-    const sync = (e) => setAccent(e.detail);
-    window.addEventListener('accentchange', sync);
-    return () => window.removeEventListener('accentchange', sync);
-  }, []);
 
   // Auto-advance the carousel (skipped for reduced-motion users).
   useEffect(() => {
@@ -102,38 +89,16 @@ const Hero = () => {
   const mouseY = useMotionValue(-500);
   const spotlight = useMotionTemplate`radial-gradient(520px circle at ${mouseX}px ${mouseY}px, rgb(var(--color-primary) / 0.10), transparent 70%)`;
 
-  // Centerpiece parallax tilt, spring-smoothed.
-  const px = useMotionValue(0);
-  const py = useMotionValue(0);
-  const tiltX = useSpring(useTransform(py, [-0.5, 0.5], [9, -9]), {
-    stiffness: 140,
-    damping: 20,
-  });
-  const tiltY = useSpring(useTransform(px, [-0.5, 0.5], [-11, 11]), {
-    stiffness: 140,
-    damping: 20,
-  });
-
   const handleMouseMove = (e) => {
     const rect = e.currentTarget.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-    mouseX.set(x);
-    mouseY.set(y);
-    if (!reduceMotion) {
-      px.set(x / rect.width - 0.5);
-      py.set(y / rect.height - 0.5);
-    }
+    mouseX.set(e.clientX - rect.left);
+    mouseY.set(e.clientY - rect.top);
   };
 
   return (
     <section
       id="home"
       onMouseMove={handleMouseMove}
-      onMouseLeave={() => {
-        px.set(0);
-        py.set(0);
-      }}
       className="relative min-h-[100svh] flex flex-col justify-center overflow-hidden px-5 sm:px-8 lg:px-12 pt-24 lg:pt-28 pb-10"
     >
       {/* Cursor-reactive spotlight */}
@@ -159,129 +124,100 @@ const Hero = () => {
         <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-background to-transparent" />
       </div>
 
-      <div className="relative z-10 w-full max-w-[1320px] mx-auto flex flex-col gap-6 lg:gap-4">
-        {/* ── Top row: headline + feature panel ─────────────────────────── */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          <div className="lg:col-span-7 min-w-0 pt-2">
-            <motion.div
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, ease: EASE }}
-              className="flex items-center gap-3 mb-5"
-            >
-              <span className="h-px w-8 bg-foreground/40" aria-hidden="true" />
-              <TypewriterRoles
-                roles={hero.roles}
-                className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.3em]"
-              />
-            </motion.div>
+      <div className="relative z-10 w-full max-w-[1320px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-x-6 lg:gap-y-5">
+        {/* ── Headline block ────────────────────────────────────────────── */}
+        <div className="order-1 lg:col-span-7 lg:col-start-1 lg:row-start-1 min-w-0 pt-2">
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, ease: EASE }}
+            className="flex items-center gap-3 mb-5"
+          >
+            <span className="h-px w-8 bg-foreground/40" aria-hidden="true" />
+            <TypewriterRoles
+              roles={hero.roles}
+              className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.3em]"
+            />
+          </motion.div>
 
-            <div className="overflow-hidden">
-              <AnimatePresence mode="wait">
-                <motion.h1
-                  key={slide}
-                  className="headline-display text-[clamp(2.9rem,7.2vw,5.8rem)]"
-                  variants={{
-                    hidden: {},
-                    show: { transition: { staggerChildren: 0.08 } },
-                    exit: { opacity: 0, y: -18, transition: { duration: 0.25 } },
-                  }}
-                  initial="hidden"
-                  animate="show"
-                  exit="exit"
-                >
-                  {current.lines.map((line, i) => (
-                    <span key={i} className="block overflow-hidden pb-1">
-                      <motion.span
-                        className={`block ${i === current.lines.length - 1 ? 'text-primary' : ''}`}
-                        variants={{
-                          hidden: { y: '110%' },
-                          show: { y: '0%', transition: { duration: 0.7, ease: EASE } },
-                        }}
-                      >
-                        {line}
-                      </motion.span>
-                    </span>
-                  ))}
-                </motion.h1>
-              </AnimatePresence>
-            </div>
-
+          <div className="overflow-hidden">
             <AnimatePresence mode="wait">
-              <motion.p
-                key={`sub-${slide}`}
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.4 }}
-                className="mt-4 text-[11px] sm:text-xs font-medium uppercase tracking-[0.28em] text-muted"
+              <motion.h1
+                key={slide}
+                className="headline-display text-[clamp(2.9rem,7.2vw,5.8rem)]"
+                variants={{
+                  hidden: {},
+                  show: { transition: { staggerChildren: 0.08 } },
+                  exit: { opacity: 0, y: -18, transition: { duration: 0.25 } },
+                }}
+                initial="hidden"
+                animate="show"
+                exit="exit"
               >
-                {current.sub}
-              </motion.p>
+                {current.lines.map((line, i) => (
+                  <span key={i} className="block overflow-hidden pb-1">
+                    <motion.span
+                      className={`block ${i === current.lines.length - 1 ? 'text-primary' : ''}`}
+                      variants={{
+                        hidden: { y: '110%' },
+                        show: { y: '0%', transition: { duration: 0.7, ease: EASE } },
+                      }}
+                    >
+                      {line}
+                    </motion.span>
+                  </span>
+                ))}
+              </motion.h1>
             </AnimatePresence>
-
-            <motion.div
-              className="mt-7 flex flex-wrap items-center gap-3"
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.45, duration: 0.6, ease: EASE }}
-            >
-              {hero.buttons.map((btn) => (
-                <Button
-                  key={btn.label}
-                  href={btn.href}
-                  variant={btn.variant}
-                  className="!px-5 !py-2.5 text-xs sm:text-sm"
-                >
-                  {btn.label}
-                  {btn.variant === 'primary' && <ArrowRight size={17} aria-hidden="true" />}
-                </Button>
-              ))}
-              {personalInfo.resumeUrl && (
-                <Button
-                  href={personalInfo.resumeUrl}
-                  variant="ghost"
-                  external
-                  onClick={() => track('resume_download')}
-                  className="!px-5 !py-2.5 text-xs sm:text-sm"
-                >
-                  <FileText size={16} aria-hidden="true" />
-                  {personalInfo.resumeLabel}
-                </Button>
-              )}
-            </motion.div>
           </div>
 
-          {/* Floating feature panel (reference: top-right product callout) */}
+          <AnimatePresence mode="wait">
+            <motion.p
+              key={`sub-${slide}`}
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.4 }}
+              className="mt-4 text-[11px] sm:text-xs font-medium uppercase tracking-[0.28em] text-muted"
+            >
+              {current.sub}
+            </motion.p>
+          </AnimatePresence>
+
           <motion.div
-            initial={{ opacity: 0, y: 18 }}
+            className="mt-7 flex flex-wrap items-center gap-3"
+            initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.3, duration: 0.7, ease: EASE }}
-            className="lg:col-span-5 xl:col-span-4 xl:col-start-9 lg:justify-self-end w-full lg:max-w-xs"
+            transition={{ delay: 0.45, duration: 0.6, ease: EASE }}
           >
-            <div className="glass rounded-2xl border border-foreground/10 p-4 flex items-start gap-4 glow-soft">
-              <div className="grid place-items-center w-16 h-16 shrink-0 rounded-xl border border-foreground/10 bg-gradient-to-br from-primary/25 via-card to-surface headline-display text-2xl leading-none">
-                UM
-              </div>
-              <div className="min-w-0">
-                <p className="text-sm font-semibold leading-snug">Available for work</p>
-                <p className="text-xs text-muted leading-relaxed mt-1">
-                  Open to AI engineering &amp; backend roles.
-                </p>
-                <a
-                  href="#contact"
-                  className="group mt-3 inline-flex items-center gap-1.5 rounded-full bg-primary text-primary-fg px-4 py-1.5 text-xs font-semibold transition-all duration-300 hover:gap-2.5"
-                >
-                  Let&apos;s talk
-                  <ArrowUpRight size={14} aria-hidden="true" />
-                </a>
-              </div>
-            </div>
+            {hero.buttons.map((btn) => (
+              <Button
+                key={btn.label}
+                href={btn.href}
+                variant={btn.variant}
+                className="!px-5 !py-2.5 text-xs sm:text-sm"
+              >
+                {btn.label}
+                {btn.variant === 'primary' && <ArrowRight size={17} aria-hidden="true" />}
+              </Button>
+            ))}
+            {personalInfo.resumeUrl && (
+              <Button
+                href={personalInfo.resumeUrl}
+                variant="ghost"
+                external
+                onClick={() => track('resume_download')}
+                className="!px-5 !py-2.5 text-xs sm:text-sm"
+              >
+                <FileText size={16} aria-hidden="true" />
+                {personalInfo.resumeLabel}
+              </Button>
+            )}
           </motion.div>
         </div>
 
-        {/* ── Center: tags + giant word + floating centerpiece ─────────── */}
-        <div className="relative">
+        {/* ── Giant background wordmark ─────────────────────────────────── */}
+        <div className="order-2 lg:col-span-12 lg:row-start-2 relative">
           <div className="flex items-end justify-between px-1 mb-1 relative z-20 select-none pointer-events-none">
             <AnimatePresence mode="wait">
               <motion.span
@@ -309,45 +245,34 @@ const Hero = () => {
             </AnimatePresence>
           </div>
 
-          {/* Fixed-height stage on desktop keeps the centerpiece clear of the
-              controls above and below, whatever the card's content height. */}
-          <div className="relative lg:h-[21rem] xl:h-[22rem]">
-            {/* Oversized background word */}
-            <div className="overflow-hidden select-none pointer-events-none lg:absolute lg:inset-x-0 lg:top-0">
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={`word-${slide}`}
-                  initial={{ opacity: 0, y: '28%' }}
-                  animate={{ opacity: 1, y: '0%' }}
-                  exit={{ opacity: 0, y: '-22%' }}
-                  transition={{ duration: 0.55, ease: EASE }}
-                  className="giant-word text-center text-[clamp(6rem,21.5vw,18.5rem)] text-foreground/[0.88] whitespace-nowrap"
-                >
-                  {current.word.toUpperCase()}
-                </motion.div>
-              </AnimatePresence>
-            </div>
-
-            {/* Centerpiece — overlaps the word on mobile (in flow) and sits
-                centered over it on desktop (absolute inside the stage). */}
-            <div className="relative z-30 flex justify-center -mt-10 sm:-mt-14 lg:mt-0 lg:absolute lg:left-1/2 lg:top-[-1rem] lg:-translate-x-1/2 lg:w-full lg:pointer-events-none">
+          <div className="overflow-hidden select-none pointer-events-none">
+            <AnimatePresence mode="wait">
               <motion.div
-                style={
-                  reduceMotion
-                    ? undefined
-                    : { rotateX: tiltX, rotateY: tiltY, transformPerspective: 1200 }
-                }
-                animate={reduceMotion ? undefined : { y: [0, -10, 0] }}
-                transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
-                className="w-[min(88vw,24rem)] will-change-transform lg:pointer-events-auto"
+                key={`word-${slide}`}
+                initial={{ opacity: 0, y: '28%' }}
+                animate={{ opacity: 1, y: '0%' }}
+                exit={{ opacity: 0, y: '-22%' }}
+                transition={{ duration: 0.55, ease: EASE }}
+                className="giant-word text-center text-[clamp(5.25rem,21.5vw,18.5rem)] text-foreground/[0.88] whitespace-nowrap"
               >
-                <StatusCard />
+                {current.word.toUpperCase()}
               </motion.div>
-            </div>
+            </AnimatePresence>
           </div>
         </div>
 
-        {/* ── Bottom row: accent swatches, capability bar, carousel controls ── */}
+        {/* ── Status card — top-right on desktop, below the word on mobile ── */}
+        <div className="order-3 lg:col-span-4 lg:col-start-9 lg:row-start-1 lg:self-start lg:justify-self-end w-full lg:max-w-sm">
+          <motion.div
+            animate={reduceMotion ? undefined : { y: [0, -8, 0] }}
+            transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
+            className="will-change-transform"
+          >
+            <StatusCard />
+          </motion.div>
+        </div>
+
+        {/* ── Bottom row: capability bar + carousel controls ────────────── */}
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
@@ -356,42 +281,10 @@ const Hero = () => {
           onMouseLeave={() => setPaused(false)}
           onFocusCapture={() => setPaused(true)}
           onBlurCapture={() => setPaused(false)}
-          className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center"
+          className="order-4 lg:col-span-12 lg:row-start-3 grid grid-cols-1 lg:grid-cols-12 gap-4 items-center"
         >
-          {/* Accent swatches (reference: bottom-left "Choose Color" card) */}
-          <div className="lg:col-span-3 order-2 lg:order-1 flex lg:justify-start">
-            <div className="glass rounded-2xl border border-foreground/10 px-4 py-3 inline-flex flex-col gap-2">
-              <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-muted">
-                Choose Accent
-              </span>
-              <div className="flex items-center gap-2" role="group" aria-label="Choose accent color">
-                {ACCENTS.map((a) => {
-                  const isActive = accent === a.key;
-                  return (
-                    <button
-                      key={a.key}
-                      type="button"
-                      onClick={() => applyAccent(a.key)}
-                      aria-label={`Accent color ${a.name}`}
-                      aria-pressed={isActive}
-                      title={a.name}
-                      style={{ backgroundColor: `rgb(${resolveAccent(a)})` }}
-                      className={`relative w-6 h-6 rounded-full border border-foreground/25 grid place-items-center transition-transform hover:scale-110 ${
-                        isActive ? 'ring-2 ring-offset-2 ring-offset-background ring-primary' : ''
-                      }`}
-                    >
-                      {isActive && (
-                        <Check size={13} className="text-primary-fg" aria-hidden="true" />
-                      )}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-          </div>
-
-          {/* Segmented capability bar (reference: bottom-center feature strip) */}
-          <div className="lg:col-span-6 order-1 lg:order-2 w-full">
+          {/* Segmented capability bar */}
+          <div className="lg:col-span-9 w-full">
             <div className="glass rounded-2xl border border-foreground/10 overflow-hidden grid grid-cols-2 sm:grid-cols-4 gap-px bg-foreground/10">
               {hero.capabilities.map((cap) => {
                 const Icon = CAP_ICONS[cap.icon] || Server;
@@ -415,8 +308,8 @@ const Hero = () => {
             </div>
           </div>
 
-          {/* Carousel controls (reference: bottom-right arrows) */}
-          <div className="lg:col-span-3 order-3 flex items-center justify-between lg:justify-end gap-4">
+          {/* Carousel controls */}
+          <div className="lg:col-span-3 flex items-center justify-between lg:justify-end gap-4 lg:pr-8 2xl:pr-0">
             <div className="flex flex-col gap-1.5 min-w-[4.5rem]">
               <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-muted tabular-nums">
                 {String(slide + 1).padStart(2, '0')}{' '}
